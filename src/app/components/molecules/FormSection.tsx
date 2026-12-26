@@ -78,7 +78,7 @@ const FormSection = () => {
         </ButtonSend>
       </div>
       {status === 'success' && <p className="text-green-500 text-center mt-4">Message sent successfully!</p>}
-      {status === 'error' && <p className="text-red-500 texte-center mt-4">There was an error sending your message. Please try again.</p>}
+      {status === 'error' && <p className="text-red-500 text-center mt-4">Your message could not be sent. Please write to raqueldebiase@gmail.com.</p>}
     </form>
   );
 };
