@@ -4,7 +4,7 @@ Personal portfolio built with Next.js, React, TypeScript and Tailwind CSS.
 
 ## Run it locally
 
-Requires Node.js 20.9 or later.
+Requires Node.js 24.
 
 ```bash
 npm install
