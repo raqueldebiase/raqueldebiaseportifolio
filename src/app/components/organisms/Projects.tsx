@@ -27,14 +27,6 @@ const projects = [
     githubLink: 'https://github.com/raqueldebiase/mithrilmap',
     link: 'https://mithrilmap.netlify.app/', 
   },
-  {
-    imageSrc: '/superbock.png',
-    title: 'Super Bock Group',
-    description: 'Website for a Portuguese beverage company, developed with the team at LPM Comunicação. Custom WordPress fields let the client update products and campaigns without a developer.',
-    technologies: ['PHP', 'JavaScript', 'CSS', 'WordPress'],
-    githubLink: 'https://github.com/raqueldebiase/superbockgroup',
-    link: 'https://superbockgroup.com/', 
-  },
 ];
 
 const ProjectsSection: React.FC = () => (
