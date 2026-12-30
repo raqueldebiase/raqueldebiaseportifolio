@@ -32,7 +32,7 @@ const projects = [
 const ProjectsSection: React.FC = () => (
   <section id="projects">
     <h3 className="text-4xl font-thin text-center my-16 md:my-24">Projects.</h3>
-    <div className="grid grid-cols-1 gap-24">
+    <div>
       {projects.map((project, index) => (
         <ProjectCard
           key={index}

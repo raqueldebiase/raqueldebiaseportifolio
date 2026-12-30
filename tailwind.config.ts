@@ -8,6 +8,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        tall: { raw: '(min-height: 600px)' },
+      },
       container: {
         center: true, // Centraliza o container horizontalmente
         padding: {
