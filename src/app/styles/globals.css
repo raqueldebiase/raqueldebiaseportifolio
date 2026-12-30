@@ -17,60 +17,39 @@ html {
   }
 }
 
-.hall {
-  --unit: min(1svh, 1.7vw);
-  --aisle: clamp(20 * var(--unit), 32vw, 62 * var(--unit));
-  height: 100svh;
-}
-
-.hall-view {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  perspective: calc(100 * var(--unit));
-  background:
-    radial-gradient(ellipse 45% 40% at 50% 46%, rgba(240, 217, 168, 0.35), transparent),
-    linear-gradient(to bottom, #0b171c, #1d3a44 48%, #0f2026 62%, #1F1F1F);
-}
-
-.hall-panels {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-
-.glass-panel {
-  --side: 0;
-  --depth: 0;
-  position: absolute;
-  top: calc(45% - 29 * var(--unit));
-  left: 50%;
-  width: calc(34 * var(--unit));
-  height: calc(58 * var(--unit));
-  margin-left: calc(-17 * var(--unit));
-  transform:
-    translateX(calc(var(--side) * var(--aisle)))
-    translateZ(calc(var(--depth) * -60 * var(--unit)))
-    rotateY(calc(var(--side) * -38deg));
-  transform-style: preserve-3d;
-}
-
 .glass {
   position: absolute;
-  inset: 0;
-  padding: 8% 6%;
-  border: 1px solid rgba(214, 240, 245, 0.55);
-  background: linear-gradient(115deg, rgba(214, 240, 245, 0.22), rgba(214, 240, 245, 0.05) 40%, rgba(214, 240, 245, 0.14));
-  box-shadow: inset 0 0 3rem rgba(214, 240, 245, 0.12), 0 0 2.5rem rgba(240, 217, 168, 0.12);
+  top: 14%;
+  width: 40%;
+  height: 58%;
+  background: linear-gradient(115deg, rgba(225, 243, 247, 0.2), transparent 40%, rgba(225, 243, 247, 0.12) 70%, transparent);
+  backdrop-filter: brightness(2);
 }
 
-.glass-reflection {
-  top: 101%;
-  bottom: -101%;
-  transform: scaleY(-1);
-  opacity: 0.35;
-  mask-image: linear-gradient(to top, black, transparent 60%);
+.glass-left {
+  left: 6%;
+  clip-path: polygon(0 0, 100% 6%, 100% 94%, 0 100%);
+}
+
+.glass-right {
+  right: 6%;
+  clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 94%);
+}
+
+@media (min-width: 768px) {
+  .glass {
+    top: 11%;
+    width: 20%;
+    height: 70%;
+  }
+
+  .glass-left {
+    left: 12%;
+  }
+
+  .glass-right {
+    right: 12%;
+  }
 }
 
 @supports (animation-timeline: view()) {
@@ -85,20 +64,18 @@ html {
       animation-range: entry;
     }
 
-    .hall {
-      height: 180svh;
-      view-timeline-name: --hall;
+    .library {
+      view-timeline-name: --library;
     }
 
-    .hall-panels {
-      animation: walk-in linear both;
-      animation-timeline: --hall;
+    .glass {
+      animation: light-up linear both;
+      animation-timeline: --library;
+      animation-range: entry 50% entry 90%;
     }
 
-    .relic {
-      animation: appear linear both;
-      animation-timeline: --hall;
-      animation-range: cover calc(12% + var(--order) * 5%) cover calc(28% + var(--order) * 5%);
+    .glass-right {
+      animation-range: entry 70% entry 100%;
     }
   }
 }
@@ -107,14 +84,8 @@ html {
   from { transform: translateY(-30%); }
 }
 
-@keyframes walk-in {
-  from { transform: translateZ(calc(-60 * var(--unit))); }
-  to { transform: translateZ(calc(40 * var(--unit))); }
-}
-
-@keyframes appear {
-  from { clip-path: inset(100% 0 0 0); opacity: 0; }
-  to { clip-path: inset(0); opacity: 1; }
+@keyframes light-up {
+  from { opacity: 0; }
 }
 
 @media (min-width: 768px) {
