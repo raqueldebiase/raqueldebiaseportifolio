@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Pool } from 'pg';
 
-// The pool connects only when a message is sent, so the site builds and runs without a database.
 const pool = new Pool({ connectionString: process.env.POSTGRES_URL });
 
 export async function POST(request: Request) {
