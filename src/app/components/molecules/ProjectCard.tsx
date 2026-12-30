@@ -54,7 +54,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description,
           />
         </div>
       </article>
-      <div className="hidden tall:block h-[80svh]"></div>
+      <div className="hidden tall:block h-[110svh]"></div>
     </>
   );
 };
