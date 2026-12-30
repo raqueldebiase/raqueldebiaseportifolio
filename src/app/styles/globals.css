@@ -8,12 +8,13 @@ html {
 
 
 .project-image {
-  mask-image: linear-gradient(to bottom, black 60%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 30%);
 }
 
-.project-text {
-  padding-top: 10rem;
-  background: linear-gradient(to top, #1F1F1F, rgba(31, 31, 31, 0.88) calc(100% - 9rem), transparent);
+@media (min-width: 768px) {
+  .project-image {
+    mask-image: linear-gradient(to right, transparent 10%, black 45%);
+  }
 }
 
 .hall {
