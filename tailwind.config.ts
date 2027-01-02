@@ -27,6 +27,7 @@ const config: Config = {
       colors: {
         primary: '#1F1F1F',
         highlight: '#EEE8EA',
+        graphite: '#3A3A3A',
         paper: '#F4F1EA'
       },
       opacity: {

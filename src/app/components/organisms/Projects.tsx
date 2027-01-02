@@ -10,6 +10,7 @@ const projects = [
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Jest'],
     githubLink: 'https://github.com/raqueldebiase/MET',
     link: 'https://github.com/raqueldebiase/MET',
+    colors: 'bg-primary text-white',
   },
   {
     imageSrc: '/blacksquare.png',
@@ -18,6 +19,7 @@ const projects = [
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     githubLink: 'https://github.com/raqueldebiase/blacksquare',
     link: 'https://blacksquare.vercel.app/',
+    colors: 'bg-graphite text-white',
   },
   {
     imageSrc: '/mithrilmap.png',
@@ -26,6 +28,8 @@ const projects = [
     technologies: ['React.js', 'JavaScript', 'CSS', 'Firebase'],
     githubLink: 'https://github.com/raqueldebiase/mithrilmap',
     link: 'https://mithrilmap.netlify.app/', 
+    colors: 'bg-paper text-primary',
+    imagePosition: 'object-right origin-right md:scale-[1.4]',
   },
 ];
 
@@ -42,6 +46,8 @@ const ProjectsSection: React.FC = () => (
           technologies={project.technologies}
           githubLink={project.githubLink}
           link={project.link || undefined} 
+          colors={project.colors}
+          imagePosition={project.imagePosition}
         />
       ))}
     </div>

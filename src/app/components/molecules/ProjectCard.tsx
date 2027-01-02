@@ -12,9 +12,11 @@ interface ProjectCardProps {
   technologies: string[];
   githubLink: string;
   link?: string;
+  colors: string;
+  imagePosition?: string;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description, technologies, githubLink, link }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description, technologies, githubLink, link, colors, imagePosition = 'md:object-[75%]' }) => {
   const startRef = useRef<HTMLDivElement>(null);
 
   const showCard = (event: React.FocusEvent) => {
@@ -27,7 +29,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description,
     <>
       <div ref={startRef}></div>
       <article
-        className="project-card relative tall:sticky top-0 min-h-svh overflow-hidden bg-primary text-white flex flex-col md:justify-center"
+        className={`project-card relative tall:sticky top-0 min-h-svh overflow-hidden flex flex-col md:justify-center ${colors}`}
         onFocus={showCard}
       >
         <div className="relative z-10 px-4 md:px-12 pt-12 pb-4 md:py-12 md:w-1/2 lg:w-5/12">
@@ -50,7 +52,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description,
             alt={`${title} website`}
             fill
             sizes="(min-width: 768px) 67vw, 100vw"
-            className="object-cover md:object-[75%]"
+            className={`object-cover ${imagePosition}`}
           />
         </div>
       </article>
