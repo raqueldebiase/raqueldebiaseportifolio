@@ -1,21 +1,20 @@
 import Image from 'next/image';
-import GlassPanel from '../molecules/GlassPanel';
 
 const Presentation = () => (
-  <div className="library relative h-svh overflow-hidden bg-primary">
+  <div
+    className="flex h-svh overflow-x-auto overflow-y-hidden bg-paper"
+    role="region"
+    aria-label="Museums and information timeline"
+    tabIndex={0}
+  >
     <Image
-      src="/library.jpg"
-      alt="People reading in a library, photographed by Charles Nègre in 1858–59"
-      fill
-      sizes="(min-width: 768px) 100vw, 220vw"
-      className="object-cover object-[50%_80%]"
+      src="/timeline.png"
+      alt="Ink drawing of a timeline that links museums to the collecting, organising and managing of information, from 1471 to today"
+      width={3840}
+      height={1805}
+      sizes="(min-width: 1024px) 100vw, 213vh"
+      className="h-full w-auto max-w-none lg:w-full lg:object-contain"
     />
-    <div className="absolute inset-0 bg-black bg-opacity-50"></div>
-    <GlassPanel side="left" />
-    <GlassPanel side="right" />
-    <p className="absolute bottom-6 left-4 md:left-12 pr-4 text-white text-sm md:text-lg">
-      Inspired by the library in <em>The Time Machine</em> (2002)
-    </p>
   </div>
 );
 

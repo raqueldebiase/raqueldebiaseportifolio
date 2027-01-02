@@ -17,41 +17,6 @@ html {
   }
 }
 
-.glass {
-  position: absolute;
-  top: 14%;
-  width: 40%;
-  height: 58%;
-  background: linear-gradient(115deg, rgba(225, 243, 247, 0.2), transparent 40%, rgba(225, 243, 247, 0.12) 70%, transparent);
-  backdrop-filter: brightness(2);
-}
-
-.glass-left {
-  left: 6%;
-  clip-path: polygon(0 0, 100% 6%, 100% 94%, 0 100%);
-}
-
-.glass-right {
-  right: 6%;
-  clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 94%);
-}
-
-@media (min-width: 768px) {
-  .glass {
-    top: 11%;
-    width: 20%;
-    height: 70%;
-  }
-
-  .glass-left {
-    left: 12%;
-  }
-
-  .glass-right {
-    right: 12%;
-  }
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .project-card {
@@ -63,29 +28,11 @@ html {
       animation-timeline: --project;
       animation-range: entry;
     }
-
-    .library {
-      view-timeline-name: --library;
-    }
-
-    .glass {
-      animation: light-up linear both;
-      animation-timeline: --library;
-      animation-range: entry 50% entry 90%;
-    }
-
-    .glass-right {
-      animation-range: entry 70% entry 100%;
-    }
   }
 }
 
 @keyframes slide-slower {
   from { transform: translateY(-30%); }
-}
-
-@keyframes light-up {
-  from { opacity: 0; }
 }
 
 @media (min-width: 768px) {

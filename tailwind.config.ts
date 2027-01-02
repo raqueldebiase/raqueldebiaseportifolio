@@ -26,7 +26,8 @@ const config: Config = {
       },
       colors: {
         primary: '#1F1F1F',
-        highlight: '#EEE8EA'
+        highlight: '#EEE8EA',
+        paper: '#F4F1EA'
       },
       opacity: {
         10: '0.1',
