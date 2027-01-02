@@ -8,6 +8,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        tall: { raw: '(min-height: 600px)' },
+      },
       container: {
         center: true, // Centraliza o container horizontalmente
         padding: {
@@ -23,7 +26,9 @@ const config: Config = {
       },
       colors: {
         primary: '#1F1F1F',
-        highlight: '#EEE8EA'
+        highlight: '#EEE8EA',
+        graphite: '#3A3A3A',
+        paper: '#F4F1EA'
       },
       opacity: {
         10: '0.1',

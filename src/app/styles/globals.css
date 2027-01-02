@@ -7,12 +7,36 @@ html {
 }
 
 
-/* styles/globals.css ou um arquivo CSS global */
-.hero-background {
-  background-image: url('/imagem1.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+.project-image {
+  mask-image: linear-gradient(to bottom, transparent, black 30%);
+}
+
+@media (min-width: 768px) {
+  .project-image {
+    mask-image: linear-gradient(to right, transparent 10%, black 45%);
+  }
+
+  .project-image-full {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3) 25%, black 45%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card {
+      view-timeline-name: --project;
+    }
+
+    .project-image {
+      animation: slide-slower linear both;
+      animation-timeline: --project;
+      animation-range: entry;
+    }
+  }
+}
+
+@keyframes slide-slower {
+  from { transform: translateY(-30%); }
 }
 
 @media (min-width: 768px) {

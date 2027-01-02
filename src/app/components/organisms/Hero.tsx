@@ -13,18 +13,19 @@ const Hero = () => {
           RAQUEL DE<br />BIASE
         </h1>
         <h2 className="text-4xl mb-8 font-thin">
-          Frontend Developer
+          Software Developer
         </h2>
       </div>
 
       <div className="flex flex-col justify-end mb-16 md:my-0 md:items-end">
         <ul className="font-thin text-xl md:text-2xl italic text-start">
           <li>JavaScript</li>
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>React JS</li>
-          <li>NEXT JS</li>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Next.js</li>
+          <li>Vue</li>
           <li>Angular</li>
+          <li>SQL</li>
         </ul>
       </div>
 
@@ -32,7 +33,7 @@ const Hero = () => {
 
       <div className="flex flex-col items-end text-end md:items-end md:text-end">
         <p className={`text-2xl md:text-3xl my-8 font-thin relative overflow-hidden`}>
-         With three years of experience in web development, I am deeply passionate about integrating cutting-edge technologies, design principles, accessibility, and thorough documentation. As a Frontend Developer, my goal is to harmonize web tools with user needs by applying theories from visual arts and information science. I strive to create intuitive and engaging user experiences that are both aesthetically pleasing and highly functional.
+         I build web applications, API integrations and reporting tools. I have worked in technology since 2022, and my earlier career in museology taught me to organise complex information and make it clear to the people who use it.
         </p>
       </div>
     </div>

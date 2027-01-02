@@ -1,21 +1,17 @@
 import { NextResponse } from 'next/server';
-import { Client } from 'pg';
+import { Pool } from 'pg';
 
-const client = new Client({
-  connectionString: process.env.POSTGRES_URL,
-});
-
-client.connect().catch(err => console.error('Connection error', err.stack));
+const pool = new Pool({ connectionString: process.env.POSTGRES_URL });
 
 export async function POST(request: Request) {
   try {
     const { name, email, message } = await request.json();
 
     if (!name || !email || !message) {
-      return NextResponse.json({ success: false, message: 'All fields are required' });
+      return NextResponse.json({ success: false, message: 'All fields are required' }, { status: 400 });
     }
 
-    await client.query(
+    await pool.query(
       'INSERT INTO form_submissions (name, email, message) VALUES ($1, $2, $3)',
       [name, email, message]
     );
@@ -23,6 +19,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, message: 'Message sent successfully' });
   } catch (error) {
     console.error('Error processing form submission:', error);
-    return NextResponse.json({ success: false, message: 'An error occurred' });
+    return NextResponse.json({ success: false, message: 'An error occurred' }, { status: 500 });
   }
 }
