@@ -15,6 +15,10 @@ html {
   .project-image {
     mask-image: linear-gradient(to right, transparent 10%, black 45%);
   }
+
+  .project-image-full {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3) 25%, black 45%);
+  }
 }
 
 @supports (animation-timeline: view()) {

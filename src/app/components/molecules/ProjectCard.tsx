@@ -13,10 +13,10 @@ interface ProjectCardProps {
   githubLink: string;
   link?: string;
   colors: string;
-  imagePosition?: string;
+  fullImage?: boolean;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description, technologies, githubLink, link, colors, imagePosition = 'md:object-[75%]' }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description, technologies, githubLink, link, colors, fullImage }) => {
   const startRef = useRef<HTMLDivElement>(null);
 
   const showCard = (event: React.FocusEvent) => {
@@ -46,13 +46,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ imageSrc, title, description,
           </div>
         </div>
 
-        <div className="project-image relative grow min-h-48 md:absolute md:-top-1 md:bottom-0 md:right-0 md:w-2/3">
+        <div className={`project-image relative grow min-h-48 md:absolute md:-top-1 md:bottom-0 md:right-0 ${fullImage ? 'project-image-full md:w-full' : 'md:w-2/3'}`}>
           <Image
             src={imageSrc}
             alt={`${title} website`}
             fill
-            sizes="(min-width: 768px) 67vw, 100vw"
-            className={`object-cover ${imagePosition}`}
+            sizes={`(min-width: 768px) ${fullImage ? 100 : 67}vw, 100vw`}
+            className={`object-cover ${fullImage ? 'object-[40%_75%]' : 'md:object-[75%]'}`}
           />
         </div>
       </article>

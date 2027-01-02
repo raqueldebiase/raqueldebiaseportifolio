@@ -22,14 +22,14 @@ const projects = [
     colors: 'bg-graphite text-white',
   },
   {
-    imageSrc: '/mithrilmap.png',
+    imageSrc: '/mithrilmap-scene.png',
     title: 'Mithril Map',
     description: 'A tracker for reading Tolkien’s works in order. Readers sign in, mark the chapters they have finished and find their progress saved when they come back. Firebase handles authentication and data.',
     technologies: ['React.js', 'JavaScript', 'CSS', 'Firebase'],
     githubLink: 'https://github.com/raqueldebiase/mithrilmap',
     link: 'https://mithrilmap.netlify.app/', 
     colors: 'bg-paper text-primary',
-    imagePosition: 'object-right origin-right md:scale-[1.4]',
+    fullImage: true,
   },
 ];
 
@@ -47,7 +47,7 @@ const ProjectsSection: React.FC = () => (
           githubLink={project.githubLink}
           link={project.link || undefined} 
           colors={project.colors}
-          imagePosition={project.imagePosition}
+          fullImage={project.fullImage}
         />
       ))}
     </div>
