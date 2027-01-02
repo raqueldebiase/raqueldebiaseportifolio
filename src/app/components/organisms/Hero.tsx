@@ -19,6 +19,7 @@ const Hero = () => {
 
       <div className="flex flex-col justify-end mb-16 md:my-0 md:items-end">
         <ul className="font-thin text-xl md:text-2xl italic text-start">
+          <li>JavaScript</li>
           <li>TypeScript</li>
           <li>React</li>
           <li>Next.js</li>
